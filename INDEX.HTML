@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nishatyla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="NISHA.CSS">
+</head>
+<body>
+  <canvas id="net"></canvas>
+  <div class="scene">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+    <div class="card">
+      <svg class="logo-img" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#6cf0c2"/>
+          <stop offset="100%" stop-color="#7b6cff"/>
+        </linearGradient>
+      </defs>
+      <rect width="120" height="120" rx="24" fill="#0b0d12"/>
+      <text x="60" y="78" font-family="Poppins, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="url(#g)">NT</text>
+    </svg>
+      <div class="badge"><span class="dot"></span> WELCOME TO THE WORLD OF IT</div>
+      <h1 class="calligraphy">Nishatyla<span>.</span></h1>
+      <p class="role">Web Designer &amp; Frontend Developer</p>
+      <p class="desc">I craft modern, responsive interfaces that feel alive — blending aesthetics with performance.</p>
+      <p class="desc">WE ARE GOING TO DIVE IN THE WORLD OF AI AND DISCOVER INTEREST OF IT AND ITS PURPOSE.</p>
+      <div class="links">
+        <a href="#info" class="link primary">Dive Deeper</a>
+      </div>
+<table class="meta">
+        <tr><th>Years</th><th>Projects</th><th>Ideas</th></tr>
+        <tr><td>4+</td><td>60+</td><td>∞</td></tr>
+      </table>
+    </div>
+  </div>
+  <section id="info" class="info" style="display:none;">
+    <h2>About Us</h2>
+    <p>Nishatyla is a creative digital studio founded to help brands stand out in a crowded online world. We combine thoughtful design, clean code, and modern AI tools to deliver experiences that are both beautiful and functional. Our team works remotely with clients worldwide, turning ideas into polished digital products.</p>
+    <h2>Services</h2>
+    <p>We offer end-to-end digital services tailored to your goals:</p>
+    <ul>
+      <li><strong>Web Design &amp; UI/UX:</strong> Research-driven interfaces that are intuitive, accessible, and visually striking.</li>
+      <li><strong>Frontend Development:</strong> Fast, responsive, and scalable code using modern frameworks and best practices.</li>
+      <li><strong>AI Creation &amp; Automation:</strong> AI-powered content generation, chatbots, and workflow automation.</li>
+      <li><strong>Brand Identity:</strong> Logos, color systems, and guidelines that give your brand a consistent voice.</li>
+    </ul>
+    <h2>Projects</h2>
+    <p>A selection of recent work showcasing our range:</p>
+    <ul>
+      <li><strong>Brand Landing:</strong> A conversion-focused marketing site that increased sign-ups by 40%.</li>
+      <li><strong>Dashboard UI:</strong> A data-rich admin experience with real-time analytics and clean visuals.</li>
+      <li><strong>Mobile App:</strong> A redesigned onboarding flow that reduced drop-off by 30%.</li>
+      <li><strong>E-commerce:</strong> Checkout optimization that improved conversion rates significantly.</li>
+    </ul>
+    <h2>Contact</h2>
+    <p>Ready to start your project? Reach out through any channel below:</p>
+    <p><strong>Email:</strong> nishatylas26@gmail.com</p>
+    <p><strong>Phone:</strong> 0705336606</p>
+    <p><strong>WhatsApp:</strong> 0705336606</p>
+    <p><strong>Location:</strong> Remote / Worldwide — we work with clients across all time zones.</p>
+    <h2>Learning Resources</h2>
+    <p>Explore free video lessons on programming, coding, and AI creation:</p>
+    <ul>
+      <li><a href="https://www.youtube.com/@freecodecamp" target="_blank" rel="noopener">freeCodeCamp — Programming</a></li>
+      <li><a href="https://www.youtube.com/@TraversyMedia" target="_blank" rel="noopener">Traversy Media — Web Dev</a></li>
+      <li><a href="https://www.youtube.com/@Fireship" target="_blank" rel="noopener">Fireship — Coding</a></li>
+      <li><a href="https://www.youtube.com/@AIJasonZ" target="_blank" rel="noopener">AI Jason — AI Creation</a></li>
+    </ul>
+  </section>
+<script>
+  const cn = document.getElementById('net');
+  const x = cn.getContext('2d');
+  let W,H,nodes=[];
+  function resizeNet(){ W=cn.width=innerWidth; H=cn.height=innerHeight; }
+  function initNet(){
+    nodes=[];
+    for(let i=0;i<60;i++) nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3});
+  }
+  function drawNet(){
+    x.clearRect(0,0,W,H);
+    for(const n of nodes){ n.x+=n.vx; n.y+=n.vy; if(n.x<0||n.x>W)n.vx*=-1; if(n.y<0||n.y>H)n.vy*=-1; }
+    for(let i=0;i<nodes.length;i++) for(let j=i+1;j<nodes.length;j++){
+      const d=Math.hypot(nodes[i].x-nodes[j].x,nodes[i].y-nodes[j].y);
+      if(d<140){ x.strokeStyle=`rgba(108,240,194,${0.4-d/350})`; x.lineWidth=.5; x.beginPath(); x.moveTo(nodes[i].x,nodes[i].y); x.lineTo(nodes[j].x,nodes[j].y); x.stroke(); }
+    }
+    for(const n of nodes){ x.beginPath(); x.arc(n.x,n.y,1.8,0,Math.PI*2); x.fillStyle='rgba(123,108,255,0.9)'; x.fill(); }
+    requestAnimationFrame(drawNet);
+  }
+  addEventListener('resize',()=>{resizeNet();initNet();});
+  resizeNet(); initNet(); drawNet();
+  document.querySelector('.link.primary').addEventListener('click', function(e){
+    e.preventDefault();
+    var info = document.getElementById('info');
+    info.style.display = info.style.display === 'none' ? 'block' : 'none';
+    info.scrollIntoView({behavior:'smooth'});
+  });
+</script>
+<a class="wa-fab" href="https://wa.me/260705336606" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+</body>
+</html>
